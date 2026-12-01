@@ -1706,3 +1706,49 @@ window.DATOS_TRAVESIA = {
 
 
 /* Los accesos del mapa son enlaces siempre visibles; no requieren JavaScript. */
+
+/* Reproducción de la obra en la portada móvil. */
+(() => {
+  const video = document.getElementById('video-portada');
+  if (!video) return;
+  const fondo = video.parentElement;
+  const boton = document.querySelector('#inicio .activar-portada');
+  const imagen = fondo.querySelector('picture source');
+  const movil = matchMedia(imagen.media);
+  function mostrarVideo(activo) {
+    video.classList.toggle('en-reproduccion', activo);
+    fondo.classList.toggle('en-reproduccion', activo);
+  }
+  function mostrarRespaldo() {
+    if (!movil.matches) return;
+    mostrarVideo(false);
+    imagen.srcset = 'assets/portada-movil.webp';
+    boton.hidden = Boolean(video.error);
+  }
+  function reproducir() {
+    if (!movil.matches) return;
+    if (!video.hasAttribute('src')) video.src = video.dataset.src;
+    video.muted = true;
+    video.play().catch(error => {
+      if (error.name !== 'AbortError') mostrarRespaldo();
+    });
+  }
+  function ajustar() {
+    if (movil.matches) {
+      reproducir();
+    } else {
+      video.pause();
+      mostrarVideo(false);
+      boton.hidden = true;
+    }
+  }
+  video.addEventListener('playing', () => {
+    if (!movil.matches) return;
+    mostrarVideo(true);
+    boton.hidden = true;
+  });
+  video.addEventListener('error', mostrarRespaldo);
+  boton.addEventListener('click', reproducir);
+  movil.addEventListener('change', ajustar);
+  ajustar();
+})();

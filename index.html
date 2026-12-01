@@ -11,8 +11,8 @@
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=Roboto+Serif:ital,wght@1,400&amp;display=swap" rel="stylesheet"/>
 
-<link rel="stylesheet" href="estilos.css?v=logo-hover-4"/>
-<script defer src="sitio.js?v=lectura-2026-12"></script>
+<link rel="stylesheet" href="estilos.css?v=portada-video-2"/>
+<script defer src="sitio.js?v=portada-video-2"></script>
 </head>
 <body class="pagina-home">
 <!-- Estas tintas usan la transparencia de los logos originales. Sus colores se editan en estilos.css. -->
@@ -40,15 +40,17 @@
 <section aria-labelledby="titulo-principal" class="portada portada-original seccion-observable" id="inicio">
 <div aria-hidden="true" class="diapositivas">
   <picture>
-    <source media="(max-width: 700px), (hover: none) and (pointer: coarse)" type="image/webp" srcset="assets/portada-movil.webp"/>
+    <source media="(max-width: 700px), (hover: none) and (pointer: coarse)" type="image/webp" srcset="assets/videos/obra-portada.jpg"/>
     <img alt="" class="activa" fetchpriority="high" height="1080" src="assets/ObraChaiten.gif" width="1920"/>
   </picture>
+  <video id="video-portada" data-src="assets/videos/obra-portada-movil.mp4" muted autoplay playsinline loop preload="none" width="960" height="540"></video>
 </div>
 <div class="contenedor portada-centro">
 <p class="identidad"><strong>e[ad]</strong><span>Escuela de Arquitectura y Diseño</span></p>
 <h1 id="titulo-principal"><span class="portada-primera-palabra"><img class="portada-pictograma" src="assets/logo-pictograma-2026.webp" width="153" height="273" alt=""/>Muelle</span> del carpintero</h1>
 <p class="nombre-obra-portada">TRAVESÍA CHAITÉN 2026</p>
 </div>
+<button type="button" class="activar-portada" aria-controls="video-portada" hidden>Reproducir animación</button>
 <a class="bajar-portada" href="#mapa-travesia" aria-label="Desliza hacia abajo para ver el mapa y comenzar la lectura">
   <span class="bajar-indicacion">desliza hacia abajo</span>
   <span class="bajar-circulo" aria-hidden="true">
